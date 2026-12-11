@@ -1,114 +1,145 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="snap">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Shu | Chatbot Creator</title>
-    <link rel="stylesheet" href="styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shun — Author & Dev</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-     <button class="menu-toggle" aria-label="Toggle menu">
-        <span></span>
-        <span></span>
-        <span></span>
-    </button>
+<!-- grain texture overlay -->
+<div class="grain" aria-hidden="true"></div>
 
-    <!-- Sidebar Menu -->
-    <nav class="sidebar">
-        <div class="sidebar-header">
-            <h2>Shu</h2>
-            <button class="close-menu" aria-label="Close menu">&times;</button>
+<button class="menu-toggle" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+</button>
+
+<nav class="sidebar">
+    <div class="sidebar-header">
+        <span class="sidebar-mark">SHUN</span>
+        <button class="close-menu" aria-label="Close menu">&times;</button>
+    </div>
+
+    <ul class="menu-links">
+        <li><a href="index.html"><em>01</em><span data-en="Index" data-es="Índice">Index</span></a></li>
+        <li><a href="cards.html"><em>02</em><span data-en="Cards" data-es="Tarjetas">Cards</span></a></li>
+        <li><a href="#settings"><em>03</em><span data-en="Settings" data-es="Mundos">Settings</span></a></li>
+        <li><a href="#bio"><em>04</em><span data-en="Contact" data-es="Contacto">Contact</span></a></li>
+    </ul>
+
+    <div class="sidebar-footer">
+        <p class="lang-label" data-en="Language" data-es="Idioma">Language</p>
+        <select class="lang-select">
+            <option value="en">EN — English</option>
+            <option value="es">ES — Español</option>
+        </select>
+    </div>
+</nav>
+
+<div class="sidebar-overlay"></div>
+
+<!-- section rail -->
+<aside class="rail" aria-hidden="true">
+    <a href="#home" class="rail-item active" data-label="Index">01</a>
+    <a href="#bio" class="rail-item" data-label="Bio">02</a>
+    <a href="#settings" class="rail-item" data-label="Settings">03</a>
+</aside>
+
+
+<!-- ========== 01 — LANDING ========== -->
+<section class="panel panel-home" id="home">
+    <span class="corner-meta">Est. 2024 — Character writing</span>
+
+    <div class="home-inner">
+        <h1 class="glitch display" data-text="SHUN">SHUN</h1>
+        <div class="home-tag">
+            <span class="rule"></span>
+            <p data-en="Author &amp; dev" data-es="Autor y desarrollador">Author &amp; dev</p>
         </div>
-        
-        <ul class="menu-links">
-            <li><a href="#home" data-en="Home" data-es="Inicio">Home</a></li>
-            <li><a href="#universes" data-en="Universes" data-es="Universos">Universes</a></li>
-            <li><a href="#chatbots" data-en="Chatbots" data-es="Chatbots">Chatbots</a></li>
-            <li class="divider"></li>
-            <li><a href="#about" data-en="About" data-es="Acerca de">About</a></li>
-            <li><a href="#contact" data-en="Contact" data-es="Contacto">Contact</a></li>
-        </ul>
-        
-        <!-- Language Selector in Sidebar (subtle) -->
-        <div class="sidebar-footer">
-            <p class="lang-label" data-en="Language:" data-es="Idioma:">Language:</p>
-            <select class="lang-select">
-                <option value="en">English</option>
-                <option value="es">Español</option>
-            </select>
-        </div>
-    </nav>
+    </div>
 
-    <!-- Overlay (darkens background when menu is open) -->
-    <div class="sidebar-overlay"></div>
+    <a href="#bio" class="scroll-hint">
+        <span data-en="Scroll" data-es="Desliza">Scroll</span>
+        <span class="scroll-hint-line"></span>
+    </a>
+</section>
 
-    <!-- Intro -->
-    <section class="hero" id="home">
-        <div class="container">
-            <h1 class="glitch" data-text="Shu">Shu</h1>
-            <p class="subtitle" data-en="Author and dev." data-es="Autor y desarrollador.">
-                Author and dev.
-            </p>
-            <p class="bio" data-en="I began writing as a hobby and well, now I am here. Learning new things everyday." 
+
+<!-- ========== 02 — BIO + CONTACT ========== -->
+<section class="panel panel-bio" id="bio">
+    <div class="panel-grid">
+
+        <div class="col">
+            <span class="label"><em>02</em> <span data-en="Bio" data-es="Biografía">Bio</span></span>
+            <p class="lede"
+               data-en="I began writing as a hobby and well, now I am here. Learning new things everyday."
                data-es="Comencé a escribir como pasatiempo y bueno, ahora estoy aquí. Aprendiendo cosas nuevas cada día.">
                 I began writing as a hobby and well, now I am here. Learning new things everyday.
             </p>
         </div>
-    </section>
 
-    <!-- Universe Description -->
-    <section class="universes" id="universes">
-        <div class="container">
-            <h2 data-en="My universes:" data-es="Mis universos:">My universes:</h2>
-            
-            <div class="universe-card">
-                <h3>IGR / RGI</h3>
-                <p data-en="Alternative versions of existing worlds." 
-                   data-es="Versiones alternativas de mundos existentes.">
-                    Alternative versions of existing worlds.
-                </p>
-            </div>
+        <div class="col">
+            <span class="label"><em>—</em> <span data-en="Elsewhere" data-es="En otros sitios">Elsewhere</span></span>
+            <ul class="link-list">
+                <li><a href="#" target="_blank" rel="noopener"><span>Chub</span><em>→</em></a></li>
+                <li><a href="#" target="_blank" rel="noopener"><span>Discord</span><em>→</em></a></li>
+                <li><a href="#" target="_blank" rel="noopener"><span>X / Twitter</span><em>→</em></a></li>
+                <li><a href="#" target="_blank" rel="noopener"><span>Email</span><em>→</em></a></li>
+            </ul>
+        </div>
 
-            <div class="universe-card">
-                <h3>Mireah</h3>
-                <p data-en="My medieval fantasy setting existing within the IGR universe." 
-                   data-es="Mi ambientación de fantasía medieval que existe dentro del universo IGR.">
-                    My medieval fantasy setting existing within the IGR universe.
-                </p>
-            </div>
+    </div>
+</section>
 
-            <p class="note" data-en="Any other cards outside of this are usually regular content." 
-               data-es="Cualquier otra tarjeta fuera de esto suele ser contenido regular.">
-                Any other cards outside of this are usually regular content.
+
+<!-- ========== 03 — SETTINGS PREVIEW ========== -->
+<section class="panel panel-settings" id="settings">
+    <div class="panel-head">
+        <span class="label"><em>03</em> <span data-en="Settings" data-es="Mundos">Settings</span></span>
+        <a href="cards.html" class="text-link" data-en="All cards →" data-es="Todas las tarjetas →">All cards →</a>
+    </div>
+
+    <div class="setting-list">
+
+        <a href="cards.html" class="setting-row reveal">
+            <span class="setting-idx">01</span>
+            <h2 class="setting-name">Mireah</h2>
+            <p class="setting-desc"
+               data-en="Medieval fantasy. My own setting with rules similar to the IGR continuity."
+               data-es="Fantasía medieval. Mi mundo con reglas similares al universo RGI.">
+                Medieval fantasy. My own setting, seated inside the IGR continuity.
             </p>
-        </div>
-    </section>
+            <span class="setting-go">→</span>
+        </a>
 
-    <!-- Chatbot Gallery -->
-    <section class="gallery" id="chatbots">
-        <div class="container">
-            <h2 data-en="Chatbots" data-es="Chatbots">Chatbots</h2>
-            
-            <div class="bot-grid">
-                <!-- Mireah Bot -->
-                <div class="bot-card">
-                    <div class="bot-image">
-                        <img src="images/mireah.png" alt="Mireah">
-                    </div>
-                    <h3>Mireah</h3>
-                    <p class="bot-desc" data-en="Medieval fantasy character from the IGR universe." 
-                       data-es="Personaje de fantasía medieval del universo IGR.">
-                        Medieval fantasy character from the IGR universe.
-                    </p>
-                    <button class="download-btn" data-en="Download Card" data-es="Descargar Tarjeta">Download Card</button>
-                </div>
+        <a href="cards.html" class="setting-row reveal">
+            <span class="setting-idx">02</span>
+            <h2 class="setting-name">IGR <span class="alt">/ RGI</span></h2>
+            <p class="setting-desc"
+               data-en="Inverted Gender Roles. Alternative versions of existing worlds."
+               data-es="Roles de Género Invertidos. Versiones alternativas de mundos existentes.">
+                Inverted Gender Roles. Alternative versions of existing worlds.
+            </p>
+            <span class="setting-go">→</span>
+        </a>
 
-                <!-- Add more bot cards here as needed -->
-            </div>
-        </div>
-    </section>
+    </div>
 
-    <script src="script.js"></script>
+    <p class="footnote"
+       data-en="Anything outside these two is standalone work."
+       data-es="Cualquier cosa fuera de estas dos es trabajo independiente.">
+        Anything outside these two is standalone work.
+    </p>
+</section>
+
+
+<div class="page-glitch" aria-hidden="true"></div>
+<script src="script.js"></script>
 </body>
 </html>

@@ -142,43 +142,128 @@ function showDownloadMessage(botName) {
 
 
 /* ===========================
-   SCROLL ANIMATIONS
+   SCROLL REVEAL + SECTION RAIL
    =========================== */
 
-const observerOptions = {
-    threshold: 0.1,
-    rootMargin: '0px 0px -50px 0px'
-};
-
-const observer = new IntersectionObserver((entries) => {
+const revealObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
         if (entry.isIntersecting) {
-            entry.target.classList.add('fade-in-up');
-            observer.unobserve(entry.target);
+            entry.target.classList.add('in');
+            revealObserver.unobserve(entry.target);
         }
     });
-}, observerOptions);
+}, { threshold: 0.12 });
 
-const animatedElements = document.querySelectorAll('.bot-card, .universe-card');
-animatedElements.forEach(element => {
-    observer.observe(element);
+document.querySelectorAll('.reveal, .bot-card').forEach(el => {
+    revealObserver.observe(el);
+});
+
+// Highlight the active number (01 / 02 / 03) on the right rail
+const panels = document.querySelectorAll('.panel');
+const railItems = document.querySelectorAll('.rail-item');
+
+if (panels.length && railItems.length) {
+    const railObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const id = entry.target.getAttribute('id');
+                railItems.forEach(item => {
+                    item.classList.toggle('active', item.getAttribute('href') === `#${id}`);
+                });
+            }
+        });
+    }, { threshold: 0.55 });
+
+    panels.forEach(panel => railObserver.observe(panel));
+}
+/*Scrolling section (no mames wey q no lo encontraste jajaja xddd)*/
+
+
+   document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('Click', function(e) {
+        const ref = this.getAttribute('ref');
+
+        if (!href === '#') return;
+        if (!target) return;
+
+        e.preventDefault();
+        target.scrollingintoView({
+            behavior: 'smooth',
+            block: 'start'
+        });
+    });
 });
 
 
-/* ===========================
-   SMOOTH SCROLLING
-   =========================== */
+/* Control del glicth */
 
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function(e) {
-        e.preventDefault();
-        const target = document.querySelector(this.getAttribute('href'));
-        
-        if (target) {
-            target.scrollIntoView({
-                behavior: 'smooth',
-                block: 'start'
-            });
+const glitchTitle = document.querySelector('.glitch');
+const pageGlitch = document.querySelector('.page-glitch');
+
+// adjustable settings
+const SWEEP_MS   = 750; // must match --sweep in CSS
+const FLASH_MS   = 280; // must match page-flash duration
+const PROXIMITY  = 180; // px from the title that counts as "close"
+const COOLDOWN   = 500; // min ms between glitches
+
+let isGlitching = false;
+let lastGlitch = 0;
+let cursorInZone = false; // cursor must LEAVE and come back to re-trigger
+
+function runGlitch() {
+    const now = performance.now();
+
+    // Bail if no title, already running, or still cooling down
+    if (!glitchTitle || isGlitching || now - lastGlitch < COOLDOWN) return;
+
+    isGlitching = true;
+    glitchTitle.classList.add('glitching');
+
+    // When the sweep reaches the bottom -> flash the whole page
+    setTimeout(() => {
+        glitchTitle.classList.remove('glitching');
+
+        if (pageGlitch) {
+            pageGlitch.classList.add('active');
+            setTimeout(() => pageGlitch.classList.remove('active'), FLASH_MS);
+        }
+
+        isGlitching = false;
+        lastGlitch = performance.now();
+    }, SWEEP_MS);
+}
+
+// Play once on arrival
+window.addEventListener('load', () => {
+    setTimeout(runGlitch, 400); // small delay so fonts/paint settle
+});
+
+// Re-trigger when the cursor approaches
+let rafQueued = false;
+
+window.addEventListener('mousemove', (e) => {
+    if (!glitchTitle || rafQueued) return;
+
+    // Throttle: only measure once per animation frame
+    rafQueued = true;
+    requestAnimationFrame(() => {
+        rafQueued = false;
+
+        const rect = glitchTitle.getBoundingClientRect();
+
+        // Distance from cursor to the nearest edge of the title box.
+        // If the cursor is inside the box, both values are 0.
+        const dx = Math.max(rect.left - e.clientX, 0, e.clientX - rect.right);
+        const dy = Math.max(rect.top - e.clientY, 0, e.clientY - rect.bottom);
+        const distance = Math.hypot(dx, dy);
+
+        if (distance <= PROXIMITY) {
+            if (!cursorInZone) {
+                cursorInZone = true;
+                runGlitch();
+            }
+        } else {
+            cursorInZone = false; // reset so the next approach fires again
         }
     });
 });

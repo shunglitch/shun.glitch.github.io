@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cards — Shun</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+
+<!-- Hamburger Menu -->
+<button class="menu-toggle" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+</button>
+
+<!-- Sidebar -->
+<nav class="sidebar">
+    <div class="sidebar-header">
+        <span class="sidebar-mark">SHUN</span>
+        <button class="close-menu" aria-label="Close menu">&times;</button>
+    </div>
+    <ul class="menu-links">
+        <li><a href="index.html"><em>01</em><span data-en="Index" data-es="Índice">Index</span></a></li>
+        <li><a href="cards.html"><em>02</em><span data-en="Cards" data-es="Tarjetas">Cards</span></a></li>
+        <li><a href="index.html#settings"><em>03</em><span data-en="Settings" data-es="Ambientaciones">Settings</span></a></li>
+        <li><a href="index.html#bio"><em>04</em><span data-en="Contact" data-es="Contacto">Contact</span></a></li>
+    </ul>
+    <div class="sidebar-footer">
+        <p class="lang-label" data-en="Language" data-es="Idioma">Language</p>
+        <select class="lang-select">
+            <option value="en">EN — English</option>
+            <option value="es">ES — Español</option>
+        </select>
+    </div>
+</nav>
+
+<div class="sidebar-overlay"></div>
+
+<!-- Page Header -->
+<header class="page-header">
+    <span class="label"><em>02</em> <span data-en="Collection" data-es="Colección">Collection</span></span>
+    <h1 data-en="Cards" data-es="Tarjetas">Cards</h1>
+    <p data-en="PNG character cards — download &amp; import"
+       data-es="Tarjetas de personaje PNG — descarga e importa">
+        PNG character cards — download &amp; import
+    </p>
+</header>
+
+<!-- Gallery -->
+<section class="gallery">
+
+    <!-- Filter buttons -->
+    <div class="filter-tabs">
+        <button class="filter-btn active" data-category="all" data-en="All" data-es="Todas">All</button>
+        <button class="filter-btn" data-category="mireah" data-en="Mireah" data-es="Mireah">Mireah</button>
+        <button class="filter-btn" data-category="igr" data-en="IGR" data-es="RGI">IGR</button>
+        <button class="filter-btn" data-category="standalone" data-en="Standalone" data-es="Independientes">Standalone</button>
+    </div>
+
+    <!-- ========== YOUR CARDS GO HERE ========== -->
+    <!-- Copy one <article> block per card, paste them one after another -->
+    <div class="bot-grid">
+
+        <!-- Card 1 -->
+        <article class="bot-card" data-category="mireah">
+            <div class="bot-image">
+                <img src="images/mireah.png" alt="Mireah">
+            </div>
+            <h3>Mireah</h3>
+            <p class="bot-desc"
+               data-en="Medieval fantasy. Seated inside the IGR continuity."
+               data-es="Fantasía medieval. Dentro de la continuidad RGI.">
+                Medieval fantasy. Seated inside the IGR continuity.
+            </p>
+            <button class="download-btn" data-en="Download ↓" data-es="Descargar ↓">Download ↓</button>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="bot-card" data-category="igr">
+            <div class="bot-image">
+                <img src="images/rgi-opm.png" alt="IGR — One Punch Man">
+            </div>
+            <h3>IGR — One Punch Man</h3>
+            <p class="bot-desc"
+               data-en="Inverted Gender Roles version of One Punch Man."
+               data-es="Versión de Roles de Género Invertidos de One Punch Man.">
+                Inverted Gender Roles version of One Punch Man.
+            </p>
+            <button class="download-btn" data-en="Download ↓" data-es="Descargar ↓">Download ↓</button>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="bot-card" data-category="igr">
+            <div class="bot-image">
+                <img src="images/rgi-mha.png" alt="IGR — My Hero Academia">
+            </div>
+            <h3>IGR — My Hero Academia</h3>
+            <p class="bot-desc"
+               data-en="Inverted Gender Roles version of My Hero Academia."
+               data-es="Versión de Roles de Género Invertidos de My Hero Academia.">
+                Inverted Gender Roles version of My Hero Academia.
+            </p>
+            <button class="download-btn" data-en="Download ↓" data-es="Descargar ↓">Download ↓</button>
+        </article>
+
+        <!-- ▼ PASTE NEW CARDS BELOW THIS LINE ▼ -->
+
+        <article class="bot-card" data-category="Mireah">                    
+    <div class="bot-image">
+        <img src="images/athys.png" alt="Mireah">>
+    </div>
+    <h3>Athys</h3>                                
+    <p class="bot-desc"
+       data-en="Your companion in your journey across Mireah!"  
+       data-es="Tu compañera en tu aventura a traves de Mireah"> 
+       Your half demon and half succubus companion!
+    </p>
+    <button class="download-btn" data-en="Download ↓" data-es="Descargar ↓">Download ↓</button>
+</article>
+
+    </div>
+</section>
+
+<div class="page-glitch" aria-hidden="true"></div>
+<script src="script.js"></script>
+</body>
+</html>
